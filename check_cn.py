@@ -8,8 +8,8 @@ PORT = 443
 def get_cn(values: dict):
         for lines in values["subject"]:
             if lines[0][0] == "commonName":
-                cn = lines[0][1]
-        return cn
+                return lines[0][1]
+        return None
 
 # create SSL context
 context = ssl.create_default_context()
