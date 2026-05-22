@@ -32,17 +32,9 @@ while True:
 
     # open & wrap socket + get certificate
     try:
-        sock = socket.create_connection((DST_IP, PORT, timeout=5))
+        sock = socket.create_connection((DST_IP, PORT), timeout=5)
         wrapped_sock = context.wrap_socket(sock)
         cert = wrapped_sock.getpeercert()
         print(f"CN for {DST_IP} is: {get_cn(cert)}")
     except Exception as e:
         print(f"Failed with the following error: {e}")
-
-
-
-
-
-
-
-# cmd is: openssl s_client -connect {DST_IP}:443 </dev/null 2>/dev/null | openssl x509 -noout -subject
